@@ -1,0 +1,423 @@
+\documentclass[10pt,a4paper]{article}
+
+% ============================================================================
+% Codificación, idioma y tipografía (compilable en Overleaf y Tectonic)
+% ============================================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage[margin=1.95cm,top=2.0cm,bottom=2.0cm,headheight=19pt]{geometry}
+\usepackage{setspace}
+\setstretch{1.03}
+
+% Matemáticas y teoremas
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\numberwithin{equation}{section}
+
+% Tablas, figuras y gráficos vectoriales
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,babel}
+
+% Cajas destacadas, listas, encabezados y bibliografía
+\usepackage[most]{tcolorbox}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=ceuBlue,citecolor=ceuBlue,urlcolor=ceuBlue]{hyperref}
+
+% ============================================================================
+% Paleta institucional y estilos
+% ============================================================================
+\definecolor{ceuBlue}{RGB}{15, 76, 129}
+\definecolor{ceuTeal}{RGB}{13, 148, 136}
+\definecolor{ceuSlate}{RGB}{71, 85, 105}
+\definecolor{ceuLight}{RGB}{241, 245, 249}
+\definecolor{ceuBorder}{RGB}{203, 213, 225}
+
+\captionsetup{
+  font=small,
+  labelfont={bf,color=ceuBlue},
+  margin=5pt
+}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{ceuSlate} Universidad CEU San Pablo -- Modelos de Riesgo Cuantitativo (20003)}
+\fancyhead[R]{\footnotesize\color{ceuSlate} Propuesta Técnica Vinculante de TFG (Modalidad 2)}
+\fancyfoot[L]{\footnotesize\color{ceuSlate} Grado en Ingeniería Matemática -- Mención en Análisis Cuantitativo y Finanzas}
+\fancyfoot[R]{\footnotesize\color{ceuSlate} \thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{ceuBorder}\leaders\hrule height \headrulewidth\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{ceuBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+% Entornos matemáticos
+\newtheorem{definicion}{Definición}[section]
+
+% Caja para hipótesis científicas
+\newtcolorbox{hipotesisbox}[1]{
+  enhanced,
+  colback=ceuLight,
+  colframe=ceuBlue,
+  coltitle=white,
+  fonttitle=\bfseries\small,
+  title={#1},
+  boxrule=0.7pt,
+  arc=3pt,
+  left=8pt,right=8pt,top=5pt,bottom=5pt,
+  before skip=5pt,after skip=5pt
+}
+
+% Operadores matemáticos y macro segura para porcentaje (compatible con babel spanish)
+\DeclareMathOperator{\VaR}{VaR}
+\DeclareMathOperator{\ES}{ES}
+\DeclareMathOperator{\Corr}{Corr}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\ind}{\mathbb{I}}
+\newcommand{\pct}{\,\text{\char37}}
+
+% ============================================================================
+% DOCUMENTO
+% ============================================================================
+\begin{document}
+
+% --- Encabezado institucional compacto ---
+\thispagestyle{empty}
+\begin{center}
+  {\footnotesize\textsc{\color{ceuSlate} Universidad CEU San Pablo $\cdot$ Escuela Politécnica Superior}}\\[2pt]
+  {\footnotesize\textsc{\color{ceuSlate} Grado en Ingeniería Matemática -- Mención en Análisis Cuantitativo y Finanzas}}\\[2pt]
+  {\footnotesize\color{ceuBlue}\textbf{Proyecto Final -- Modelos de Riesgo Cuantitativo (Código 20003) $\cdot$ Modalidad 2: Propuesta de TFG (9 ECTS)}}\\[9pt]
+  \rule{\linewidth}{1.2pt}\\[7pt]
+  {\LARGE\bfseries\color{ceuBlue} Gestión Dinámica de la Exposición y Control del Riesgo de Cola en el S\&P~500 mediante Volatilidad Condicional Asimétrica y Teoría de Valores Extremos\par}\vspace{7pt}
+  \rule{\linewidth}{0.6pt}\\[8pt]
+  {\small
+  \begin{tabular}{@{}rl@{}}
+    \textbf{Autor:} & Rubén Gutiérrez Palmero \\
+    \textbf{Tutorización:} & \\
+    \textbf{Fecha:} & Diciembre de 2026 \\
+    \textbf{Repositorio reproducible:} & \url{https://github.com/RubenGutierrezPalmero/tfg} \; (\texttt{SEED = 42})
+  \end{tabular}
+  }
+\end{center}
+\vspace{2pt}
+
+% ============================================================================
+% SECCIÓN 1: TÍTULO DEFINITIVO Y RESUMEN ESTRUCTURADO
+% ============================================================================
+\section{Título Definitivo y Resumen Estructurado}
+
+\paragraph{Título definitivo.}
+\textit{Gestión Dinámica de la Exposición y Control del Riesgo de Cola en el S\&P~500 mediante Volatilidad Condicional Asimétrica y Teoría de Valores Extremos.}
+
+\begin{tcolorbox}[
+  enhanced,
+  colback=ceuLight,
+  colframe=ceuBlue,
+  boxrule=0.6pt,
+  arc=3pt,
+  left=10pt,right=10pt,top=7pt,bottom=7pt
+]
+\textbf{Resumen Estructurado}
+
+\smallskip
+\noindent\textbf{Planteamiento del problema.} Invertir de forma fija (\textit{buy-and-hold}) en el S\&P~500 concentra gran parte de sus peores pérdidas en rachas de alta volatilidad, donde los supuestos clásicos de normalidad, varianza constante y simetría fallan y subestiman el riesgo de caídas extremas.
+
+\smallskip
+\noindent\textbf{Justificación en ingeniería matemática.} Ajustar de forma dinámica cuánto capital invertimos en bolsa y cuánto dejamos en liquidez exige combinar modelos de volatilidad cambiante y asimétrica con teoría de valores extremos, usando siempre datos pasados y evitando tanto modelos de ``caja negra'' como el sobreajuste histórico (\textit{data snooping}).
+
+\smallskip
+\noindent\textbf{Metodología proyectada.} Se propone un esquema sencillo y reproducible en dos bloques sobre el ETF \texttt{SPY} y letras del Tesoro (\texttt{IRX}), con \texttt{VIX} como referencia: (i) estimación diaria de la volatilidad con \mbox{GJR-GARCH(1,1)-$t$} frente a EWMA, combinada con teoría de valores extremos (Distribución de Pareto Generalizada, GPD) en la cola izquierda de los residuos para estimar $\VaR_{97{,}5\pct}$ y $\ES_{97{,}5\pct}$; y (ii) reglas semanales para repartir el capital entre bolsa y liquidez mediante \textit{Volatility Targeting} y \textit{ES-Targeting} con costes de transacción explícitos, reservando el periodo 2019--2026 para una única evaluación final fuera de muestra.
+
+\smallskip
+\noindent\textbf{Resultados esperados.} Se espera comprobar una buena calibración de $\VaR_{97{,}5\pct}$ y $\ES_{97{,}5\pct}$ con los tests de Kupiec, Christoffersen y Acerbi--Székely, reducir de forma clara el riesgo extremo y la caída máxima (\textit{maximum drawdown}) frente a 100\,\% \texttt{SPY} y frente a una mezcla fija (\textit{constant-mix}) mejorando el ratio de Calmar neto, y analizar sus implicaciones de capital (Basilea~III / FRTB) y control de riesgo de modelo (SR~26-2).
+
+\medskip
+\noindent\textbf{Códigos MSC2020:} \texttt{62M10} (Time series, auto-correlation, regression), \texttt{91G70} (Statistical methods; risk measures), \texttt{60G70} (Extreme value theory), \texttt{62F10} (Point estimation).\\
+\noindent\textbf{Códigos JEL:} \texttt{C58} (Financial Econometrics), \texttt{G11} (Portfolio Choice; Investment Decisions), \texttt{G17} (Financial Forecasting and Simulation), \texttt{G32} (Financing Policy; Financial Risk and Risk Management).
+\end{tcolorbox}
+
+% ============================================================================
+% SECCIÓN 2: INTRODUCCIÓN, JUSTIFICACIÓN Y ESTADO DEL ARTE
+% ============================================================================
+\section{Introducción, Justificación y Estado del Arte}
+
+\subsection{Motivación financiera y fallas de los esquemas estáticos}
+
+La inversión estática en el S\&P~500 ofrece una rentabilidad media positiva a largo plazo, pero expone el capital a caídas severas (\textit{drawdowns} superiores al $52\pct$ en 2008--2009 y caídas fuertes en marzo de 2020 o durante 2022). El motivo técnico es que el riesgo en bolsa no es constante: la volatilidad aparece en rachas (\textit{volatility clustering}), los rendimientos tienen colas mucho más pesadas que la normal y las caídas aumentan la volatilidad futura bastante más que las subidas de igual tamaño (\textit{efecto apalancamiento}), hechos empíricos bien documentados en \citet{mcneil2015qrm}.
+
+Los enfoques clásicos de gestión y medición de riesgo fallan por tres motivos claros:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Supuesto de normalidad y varianza simétrica:} suponer rendimientos normales o usar filtros simétricos como EWMA hace que se subestime tanto cuántas veces ocurren las caídas extremas como lo fuertes que son en periodos de crisis.
+  \item \textbf{Limitación del VaR ante pérdidas extremas:} la gran ventaja del \textit{Expected Shortfall} ($\ES$) frente al \textit{Value-at-Risk} ($\VaR$) es que mide \emph{cuánto se pierde de media} cuando se supera el umbral extremo ---en lugar de quedarse solo en el límite---, es la métrica oficial de riesgo de mercado en Basilea~III / FRTB al $97{,}5\pct$ \citep{bcbs2019frtb} y además cumple buenas propiedades matemáticas como la coherencia y la subaditividad en carteras con varios activos \citep{artzner1999coherent,mcneil2015qrm}.
+  \item \textbf{Medir el riesgo sin convertirlo en decisiones:} muchos estudios se quedan en estimar la volatilidad o el $\VaR$, pero no dan el paso de transformarlo en una regla práctica de inversión que tenga en cuenta comisiones, cambios de cartera y control del riesgo de modelo \citep{fed2026sr262}.
+\end{enumerate}
+
+\subsection{Revisión crítica de la literatura académica (JCR/Scopus)}
+
+El trabajo se apoya en cuatro líneas contrastadas de la literatura financiera:
+
+\paragraph{Volatilidad condicional asimétrica.}
+A partir del modelo GARCH clásico \citep{bollerslev1986garch} con errores $t$-Student \citep{mcneil2015qrm}, el modelo \mbox{GJR-GARCH} de \citet{glosten1993gjr} demostró que basta añadir un término para las caídas para capturar el efecto apalancamiento en bolsa de forma sencilla. Sin embargo, incluso después de filtrar la volatilidad con una $t$-Student simétrica, los residuos estandarizados de índices bursátiles suelen mantener asimetría negativa en la cola izquierda, por lo que una distribución simétrica se queda corta para medir las peores pérdidas.
+
+\paragraph{Teoría de valores extremos condicional.}
+Por el teorema de Pickands--Balkema--de~Haan, las pérdidas que superan un umbral alto se pueden aproximar mediante una Distribución de Pareto Generalizada (GPD). Como introdujeron \citet{mcneil2000estimation} y desarrollan \citet{mcneil2015qrm}, ajustar esta distribución a la cola izquierda de los residuos de un GARCH mejora claramente la estimación del $\VaR_\alpha$ y del $\ES_\alpha$ frente a modelos simétricos.
+
+\paragraph{Gestión dinámica de la exposición al riesgo.}
+\citet{moreira2017volatility} mostraron que bajar la inversión en bolsa cuando repunta la volatilidad (\textit{Volatility Targeting}) puede mejorar el ratio de Sharpe y amortiguar crisis. Sin embargo, \citet{cederburg2020performance} cuestionaron su desempeño en tiempo real por inestabilidad estructural y error de estimación fuera de muestra ---incluso antes de costes de transacción---, señalando que ajustar el peso solo con la varianza histórica funciona peor en episodios extremos. Para superar ese límite, \citet{wang2021downside} demostraron que regular la exposición usando el riesgo a la baja (\textit{downside risk}) mejora de forma consistente los resultados fuera de muestra frente a usar la volatilidad total. En esa línea, este TFG aplica esa idea de riesgo a la baja usando directamente el \textit{Expected Shortfall} al $97{,}5\pct$ (la métrica de Basilea~III / FRTB), estimado con GJR-GARCH--EVT y ajustando la cartera una vez por semana para controlar las pérdidas extremas sin generar demasiadas operaciones ni recurrir a modelos opacos.
+
+\paragraph{Validación estadística de riesgo y gobernanza.}
+Para validar el modelo se combinan los contrastes de \citet{kupiec1995techniques} y \citet{christoffersen1998evaluating} para el VaR ---que revisan cuántas excepciones ocurren ($LR_{uc}$) y si vienen agrupadas en racha ($LR_{ind}, LR_{cc}$)--- con el estadístico $Z_2$ de \citet{acerbi2014backtesting} para el Expected Shortfall. Esto se completa con pruebas de estrés y comparaciones frente a estrategias pasivas siguiendo la guía vigente de riesgo de modelo SR~26-2 (que sustituyó a SR~11-7 en abril de 2026) \citep{fed2026sr262}.
+
+\subsection{Evidencia empírica preliminar (ventana exploratoria 2008--2018)}
+
+Para justificar cada pieza del modelo con datos reales y sin contaminar la evaluación final (\textit{data snooping}), se ha realizado un diagnóstico exploratorio reproducible en Python (\texttt{SEED = 42}) restringido estrictamente al periodo \textbf{2008-01-02 a 2018-12-31} ($N = 2769$ sesiones de \texttt{SPY}, retorno total ajustado por dividendos y \textit{splits}; todos los modelos arrancan con la misma varianza inicial causal calculada en el segundo semestre de 2007). El periodo \textbf{2019--2026} permanece completamente reservado sin consultar como muestra ciega única para el TFG.
+
+El análisis preliminar se resume en \textbf{tres pasos} que justifican el diseño del modelo:
+
+\paragraph{1. Los datos del S\&P~500 rompen los supuestos clásicos.}
+La Tabla~\ref{tab:stylized} y la Figura~\ref{fig:vol_regimes} muestran los tres hechos clave en 2008--2018: (i) \textbf{colas muy pesadas}, con exceso de curtosis de $14{,}00$ y un $\ES_{97{,}5\pct}$ real de $4{,}09\pct$ frente al $2{,}93\pct$ que predice una normal (una subestimación del $28{,}5\pct$); (ii) \textbf{fuertes rachas de volatilidad} (\textit{volatility clustering}), confirmadas por los tests estadísticos (Jarque--Bera y ARCH--LM, $p < 10^{-16}$); y (iii) un claro \textbf{efecto apalancamiento} ($\Corr(r_t,\Delta\text{VIX}_t) = -0{,}844$), donde las caídas disparan la volatilidad mucho más que las subidas.
+
+\begin{table}[H]
+\centering
+\caption{Resumen de hechos estilizados de \texttt{SPY} en la ventana exploratoria (2008-01-02 a 2018-12-31, $N = 2769$). \textit{Maximum Drawdown} medido desde capital base $W_0 = 1{,}0$. Fuente: elaboración propia (\texttt{SEED = 42}).}
+\label{tab:stylized}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r l r@{}}
+\toprule
+\textbf{Métrica de rendimiento y riesgo} & \textbf{Valor} & \textbf{Comportamiento de cola y volatilidad} & \textbf{Valor} \\
+\midrule
+Rentabilidad media anualizada & $6{,}95\pct$ & Exceso de curtosis (Normal $= 0$) & $14{,}00$ \\
+Volatilidad anualizada & $20{,}06\pct$ & $\Corr(r_t, \Delta\text{VIX}_t)$ (efecto apalancamiento) & $-0{,}844$ \\
+\textit{Maximum Drawdown} (base $1{,}0$) & $-52{,}30\pct$ & $\ES_{97{,}5\pct}$ diario empírico vs.\ gaussiano & $4{,}09\pct$ vs.\ $2{,}93\pct$ \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.96\textwidth]{figures/fig1_sp500_vol_regimes.pdf}
+  \caption{Diagnóstico exploratorio de \texttt{SPY} (2008--2018): riqueza acumulada y \textit{drawdowns} (Panel~A), volatilidad condicional por EWMA ($\lambda=0{,}94$) y GJR-GARCH(1,1)-$t$ frente a \texttt{VIX} (Panel~B), y exceso de excepciones ($109$ frente a $69{,}2$ esperadas) del $\VaR_{97{,}5\pct}$ bajo EWMA-Normal (Panel~C).}
+  \label{fig:vol_regimes}
+\end{figure}
+
+\paragraph{2. Por qué elegimos GJR-GARCH(1,1)-$t$ como filtro de volatilidad.}
+Al comparar especificaciones GARCH simétricas y asimétricas (Normal frente a $t$-Student) sobre 2008--2018, \mbox{\textbf{GJR-GARCH(1,1)-$t$}} obtiene el mejor ajuste con diferencia (menor AIC: $7160{,}4$ frente a $7429{,}5$ en GARCH-Normal). El motivo es doble: la volatilidad reacciona prácticamente solo ante caídas ($\hat{\alpha}_1 = 0{,}00$, $\hat{\gamma}_1 = 0{,}27$) y las innovaciones $t$-Student ($\hat{\nu} \approx 5{,}5$) capturan mejor las colas pesadas, eliminando la autocorrelación y los efectos ARCH residuales ($p > 0{,}17$ en Ljung--Box sobre los residuos estandarizados $z_t$ y sus cuadrados). Sin embargo, incluso tras filtrar la volatilidad, los residuos conservan una \textbf{asimetría negativa clara} ($-0{,}58$): las caídas extremas siguen siendo más severas que lo que supone una $t$-Student simétrica.
+
+\paragraph{3. Por qué añadimos EVT--GPD en la cola izquierda.}
+Esa asimetría residual explica la Figura~\ref{fig:tail_diag} y la Tabla~\ref{tab:tail_diag}: tanto EWMA-Normal como \mbox{GJR-GARCH(1,1)-$t$} simétrico sufren cerca de un $3{,}9\pct$ de excepciones al nivel del $97{,}5\pct$ (cuando deberían ser $2{,}50\pct$) y subestiman de forma importante la pérdida media en la cola (estadístico $Z_2$ muy negativo; $Z_2 = 0$ indica calibración exacta del $\ES$, formalizado en la Sección~3.4). Al acoplar una Distribución de Pareto Generalizada (EVT--GPD) únicamente sobre el $10\pct$ de las peores pérdidas estandarizadas, la tasa de excepciones se sitúa en el $2{,}56\pct$ y el sesgo de severidad en cola prácticamente desaparece ($Z_2 = -0{,}02$). Se subraya que la Tabla~\ref{tab:tail_diag} es un diagnóstico exploratorio \emph{en muestra} para justificar el modelo; la prueba rigurosa fuera de muestra se reserva íntegramente a 2019--2026.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig2_tail_diagnostics.pdf}
+  \caption{Diagnóstico exploratorio de cola izquierda (2008--2018): ajuste cuantil-cuantil de pérdidas estandarizadas bajo Normal, $t$-Student simétrica y EVT--GPD sobre el percentil $90\pct$ (Panel~A), y comparación de excepciones al $97{,}5\pct$ y error de cola $Z_2$ (Panel~B).}
+  \label{fig:tail_diag}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Resumen exploratorio de calibración $\VaR/\ES_{97{,}5\pct}$ en 2008--2018 ($N = 2769$, excepciones esperadas $= 69{,}2$, tasa objetivo $= 2{,}50\pct$; $Z_2 = 0$ indica calibración exacta de $\ES$ y $Z_2 < 0$ subestimación). Todos los modelos parten con la misma varianza inicial causal de 2007-S2.}
+\label{tab:tail_diag}
+\footnotesize
+\begin{tabular*}{\textwidth}{@{\extracolsep{\fill}}l r r r l@{}}
+\toprule
+\textbf{Especificación} & \textbf{Excepciones} & \textbf{Tasa (\%)} & \textbf{Error de cola ($Z_2$)} & \textbf{Lectura diagnóstica} \\
+\midrule
+EWMA-Normal ($\lambda=0{,}94$) & 109 & $3{,}94\pct$ & $-0{,}89$ & Subestima frecuencia y severidad \\
+GJR-GARCH(1,1)-$t$ (simétrico) & 106 & $3{,}83\pct$ & $-0{,}52$ & Mejora, pero falla en cola izquierda \\
+\textbf{GJR-GARCH(1,1)--EVT}   & \textbf{71} & $\mathbf{2{,}56\pct}$ & $\mathbf{-0{,}02}$ & \textbf{Calibración ajustada al objetivo} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+% ============================================================================
+% SECCIÓN 3: PROPUESTA METODOLÓGICA Y FORMULACIÓN MATEMÁTICA
+% ============================================================================
+\section{Propuesta Metodológica y Formulación Matemática}
+
+\subsection{Variables de mercado, medidas de riesgo y arquitectura general}
+
+Trabajamos con datos diarios. Para garantizar que el modelo sea realista y nunca utilice información del futuro, toda estimación y decisión para la sesión $t$ se calcula exclusivamente con los datos observables hasta el cierre del día anterior ($t-1$). A partir del precio total ajustado $P_t > 0$ de \texttt{SPY}, definimos el rendimiento logarítmico diario $r_t = \ln(P_t/P_{t-1})$, el rendimiento aritmético $R_t = e^{r_t}-1$ y la pérdida diaria $L_t = -r_t$ (de modo que las caídas aparecen como valores positivos en todo el documento). El rendimiento diario libre de riesgo, conocido al cierre previo, se obtiene de la tasa anualizada \texttt{IRX} como $r_{f,t} = (1 + \max(\text{IRX}_{t-1},\, 0)/100)^{1/252} - 1$.
+
+\begin{definicion}[Medidas condicionales de riesgo de cola \citep{mcneil2015qrm}]
+Para un nivel de confianza $\alpha \in (0,1)$ (con foco en $\alpha = 0{,}975$ y referencia auxiliar en $\{0{,}95, 0{,}99\}$), el \textit{Value-at-Risk} ($\VaR$) y el \textit{Expected Shortfall} ($\ES$) diarios de la pérdida $L_t$, calculados con la información disponible hasta el cierre $t-1$ (denotada por el subíndice $t-1$), se definen como:
+\begin{equation}
+  \VaR_{\alpha,t} = \inf\bigl\{ x \in \R : \Prob_{t-1}(L_t \le x) \ge \alpha \bigr\}, \qquad
+  \ES_{\alpha,t}  = \E_{t-1}\bigl[L_t \mid L_t \ge \VaR_{\alpha,t}\bigr],
+  \label{eq:var_es_def}
+\end{equation}
+es decir, el $\VaR_{\alpha,t}$ marca el umbral de pérdida que solo se espera superar en una fracción $1-\alpha$ de los días, mientras que el $\ES_{\alpha,t}$ mide la pérdida media en esos días extremos. La Figura~\ref{fig:arch} resume el flujo completo del proyecto.
+\end{definicion}
+
+\begin{figure}[H]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  node distance=7mm and 8mm,
+  box/.style={rectangle, rounded corners=3pt, draw=ceuBlue, fill=ceuLight, line width=0.8pt, align=center, text width=4.95cm, minimum height=1.35cm, font=\footnotesize},
+  accent/.style={rectangle, rounded corners=3pt, draw=ceuTeal, fill=white, line width=0.9pt, align=center, text width=4.95cm, minimum height=1.35cm, font=\footnotesize},
+  arrow/.style={-{Stealth[length=2.3mm]}, thick, color=ceuBlue}
+]
+  \node[box] (data) {\textbf{1. Datos Causales (hasta $t-1$)}\\\texttt{SPY} e \texttt{IRX} (\texttt{VIX} ref.\ empírica)\\Split estricto:\\2008--2018 / 2019--2026};
+  \node[box, right=of data] (vol) {\textbf{2. Bloque A: Volatilidad y Cola}\\EWMA vs.\ GJR-GARCH(1,1)-$t$\\+ EVT--GPD (cola izquierda)\\$\Rightarrow \hat{\sigma}_{t|t-1},\; \widehat{\VaR}_{97{,}5\pct,t},\; \widehat{\ES}_{97{,}5\pct,t}$};
+  \node[accent, right=of vol] (alloc) {\textbf{3. Bloque B: Decisión de Capital}\\\textit{Vol-Targeting} vs.\ \textit{ES-Targeting}\\Rebalanceo semanal ($w_t \in [0,1]$)\\Coste $c = 10\text{ bps}$ vs.\ \texttt{SPY} y \textit{constant-mix}};
+  \node[accent, below=7mm of vol, text width=14.6cm, minimum height=0.95cm] (val) {\textbf{4. Validación, Estrés y Gobernanza (Muestra ciega única 2019--2026)}\\
+  Kupiec ($LR_{uc}$) $\cdot$ Christoffersen ($LR_{ind}, LR_{cc}$) $\cdot$ Acerbi--Székely ($Z_2$) $\cdot$ Estrés (2020, 2022) $\cdot$ \textit{Reverse Stress Test} $\cdot$ FRTB / SR~26-2};
+
+  \draw[arrow] (data) -- (vol);
+  \draw[arrow] (vol) -- (alloc);
+  \draw[arrow] (alloc.south) -- (val.north east -| alloc.south);
+  \draw[arrow, dashed, color=ceuTeal] (vol.south) -- (val.north);
+\end{tikzpicture}%
+}
+\caption{Esquema completo del TFG: desde los datos de mercado hasta la estimación del riesgo, la decisión semanal de inversión y la validación final.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Bloque A: Volatilidad condicional asimétrica y EVT--GPD}
+
+Descomponemos el rendimiento diario como $r_t = \mu + \varepsilon_t$ con $\varepsilon_t = \sigma_t z_t$, donde $\sigma_t^2$ es la varianza condicional estimada con datos hasta $t-1$ y $z_t$ son los residuos estandarizados (de media cero y varianza uno). Usamos $(\alpha_1, \gamma_1, \beta_1)$ en la ecuación de varianza para distinguirlos del nivel de confianza $\alpha$ y de la escala $\varsigma$ de la GPD:
+\begin{enumerate}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{Referencia EWMA ($\mu = 0$, $\lambda = 0{,}94$; \citealp{mcneil2015qrm}):} media móvil exponencial de los retornos al cuadrado (enfoque RiskMetrics), partiendo de la varianza inicial causal $\sigma_0^2$,
+  \begin{equation}
+    \sigma_t^2 = \lambda\,\sigma_{t-1}^2 + (1-\lambda)\,r_{t-1}^2.
+    \label{eq:ewma}
+  \end{equation}
+  \item \textbf{GJR-GARCH(1,1)-$t$ \citep{glosten1993gjr,mcneil2015qrm}:}
+  \begin{equation}
+    \sigma_t^2 = \omega + \bigl(\alpha_1 + \gamma_1\,\ind_{\{\varepsilon_{t-1} < 0\}}\bigr)\varepsilon_{t-1}^2 + \beta_1\,\sigma_{t-1}^2,
+    \label{eq:gjr}
+  \end{equation}
+  donde $\ind_{\{\varepsilon_{t-1} < 0\}}$ vale $1$ si la sesión anterior registró una caída y $0$ en caso contrario, capturando así el efecto apalancamiento. Se imponen $\omega > 0$, $\alpha_1 \ge 0$, $\alpha_1 + \gamma_1 \ge 0$, $\beta_1 \ge 0$ y la condición de estabilidad $\alpha_1 + \gamma_1/2 + \beta_1 < 1$. Los parámetros $\theta = (\mu,\omega,\alpha_1,\gamma_1,\beta_1,\nu)^\top$ se estiman por máxima verosimilitud (MLE) asumiendo residuos con distribución $t$-Student estandarizada ($\nu > 2$).
+\end{enumerate}
+
+\paragraph{Cola izquierda mediante EVT--GPD \citep{mcneil2000estimation,mcneil2015qrm}.}
+Como muestra el diagnóstico exploratorio de la Sección~2.3 (asimetría negativa residual de $-0{,}58$ y parámetro de forma moderado $\hat{\xi} \approx 0{,}03$), la ventaja de EVT--GPD sobre GJR-GARCH(1,1)-$t$ es que modela de forma específica la \textbf{cola izquierda de pérdidas extremas}. En cada ventana móvil de $N_w = 1000$ sesiones hasta $t-1$ (reestimada cada semana, cada 5 sesiones), tomamos las pérdidas estandarizadas $Y_\tau = -z_\tau$, fijamos como umbral su percentil $90\pct$ ($u_{t-1}$) y ajustamos a los $N_{u,t-1}$ excesos por encima de ese umbral una Distribución de Pareto Generalizada (GPD) de forma $\xi$ y escala $\varsigma > 0$ (con límite exponencial $1 - e^{-y/\varsigma}$ si $\xi \to 0$):
+\begin{equation}
+  G_{\xi,\varsigma}(y) = 1 - \left(1 + \frac{\xi y}{\varsigma}\right)^{-1/\xi}, \qquad \xi \neq 0, \qquad y \ge 0 \;\text{(y $y \le -\varsigma/\xi$ si $\xi < 0$)}.
+  \label{eq:gpd}
+\end{equation}
+Para niveles extremos $\alpha > 1 - N_{u,t-1}/N_w$ y con $\hat{\xi}_{t-1} < 1$ (para que la pérdida media en cola sea finita), el cuantil extremo de las pérdidas estandarizadas y las estimaciones de $\VaR$ y $\ES$ para la sesión $t$ vienen dados por:
+\begin{align}
+  \hat{q}_{\alpha,t-1}(Y) &= u_{t-1} + \frac{\hat{\varsigma}_{t-1}}{\hat{\xi}_{t-1}}\!\left[\left(\frac{N_w}{N_{u,t-1}}(1-\alpha)\right)^{-\hat{\xi}_{t-1}} - 1\right], \label{eq:evt_q} \\[3pt]
+  \widehat{\VaR}_{\alpha,t}^{\text{EVT}} &= -\hat{\mu}_{t-1} + \hat{\sigma}_{t|t-1}\,\hat{q}_{\alpha,t-1}(Y), \qquad
+  \widehat{\ES}_{\alpha,t}^{\text{EVT}} = -\hat{\mu}_{t-1} + \hat{\sigma}_{t|t-1}\,\frac{\hat{q}_{\alpha,t-1}(Y) + \hat{\varsigma}_{t-1} - \hat{\xi}_{t-1} u_{t-1}}{1 - \hat{\xi}_{t-1}}, \label{eq:evt_es}
+\end{align}
+empleando la expresión límite logarítmica $u_{t-1} - \hat{\varsigma}_{t-1}\ln\bigl(\frac{N_w}{N_{u,t-1}}(1-\alpha)\bigr)$ cuando $\hat{\xi}_{t-1} \to 0$.
+
+\subsection{Bloque B: Reglas dinámicas de exposición semanal y métricas netas}
+
+Para evitar operaciones diarias pequeñas y costosas sin añadir hiperparámetros extra, la cartera se ajusta con \textbf{rebalanceo semanal} (cada 5 sesiones, coincidiendo con la reestimación semanal de GJR-GARCH--EVT). En cada fecha de rebalanceo, la estimación conocida al cierre anterior fija el porcentaje $w_t \in [0,1]$ invertido en \texttt{SPY} (sin apalancamiento ni ventas en corto; el resto $1-w_t$ queda en letras del Tesoro al tipo $r_{f,t}$, arrancando con $w_0 = 1$). Entre fechas de rebalanceo no se opera y el peso efectivo deriva libremente con los precios del mercado:
+\begin{enumerate}[leftmargin=1.4em,itemsep=3pt]
+  \item \textbf{\textit{Volatility Targeting} \citep{moreira2017volatility}:} escalando la volatilidad diaria $\hat{\sigma}_{t|t-1}$ (con EWMA o con GJR-GARCH(1,1)-$t$) a base anual mediante $\sqrt{252}$,
+  \begin{equation}
+    w_t^{\text{VT}} = \min\!\left(1,\; \frac{\sigma_{\text{obj}}}{\sqrt{252}\,\hat{\sigma}_{t|t-1}}\right), \qquad \sigma_{\text{obj}} > 0.
+    \label{eq:vt}
+  \end{equation}
+  \item \textbf{\textit{Tail-Risk / ES-Targeting} \citep[en la línea de][]{wang2021downside}:} para mantener coherencia con el retorno aritmético de la cartera, convertimos primero la pérdida extrema logarítmica en pérdida aritmética mediante $\widehat{\ES}_{97{,}5\pct,t}^{\text{arit}} = 1 - \exp\bigl(-\widehat{\ES}_{97{,}5\pct,t}^{\text{EVT}}\bigr)$ y aplicamos un límite diario objetivo $\ES_{\text{obj}} > 0$ (tomando $w_t^{\text{EST}} = 1$ si la estimación no fuera positiva),
+  \begin{equation}
+    w_t^{\text{EST}} = \min\!\left(1,\; \frac{\ES_{\text{obj}}}{\widehat{\ES}_{97{,}5\pct,t}^{\text{arit}}}\right), \qquad \widehat{\ES}_{97{,}5\pct,t}^{\text{arit}} > 0.
+    \label{eq:es_target}
+  \end{equation}
+  Como el riesgo de cola de la parte invertida en bolsa escala de forma proporcional al peso $w_t$, el cociente \eqref{eq:es_target} ajusta directamente la inversión para no superar nuestro límite diario $\ES_{\text{obj}}$, reduciendo el peso en \texttt{SPY} cuando repuntan la volatilidad asimétrica y la cola izquierda. Los objetivos $(\sigma_{\text{obj}}, \ES_{\text{obj}})$ se fijan exclusivamente con los datos de 2008--2018 al $70\pct$ de la volatilidad anualizada ($20{,}06\pct$) y del $\ES_{97{,}5\pct}$ aritmético empírico ($4{,}00\pct$) de \texttt{SPY} ($\sigma_{\text{obj}} = 14{,}04\pct$, $\ES_{\text{obj}} = 2{,}80\pct$), evitando así optimizar hiperparámetros a posteriori.
+  \item \textbf{Retorno neto de costes y métricas de desempeño:} aplicando un coste proporcional conservador de $c = 10\text{ bps}$ por operación \citep[en la línea de][]{cederburg2020performance} sobre el ajuste real respecto al peso derivado al cierre anterior $w_{t-1}^{\text{der}}$ (siendo nulo los días sin rebalanceo), el rendimiento aritmético neto, la rotación anualizada y el \textit{maximum drawdown} vienen dados por:
+  \begin{align}
+    R_{p,t}^{\text{neto}} &= w_t R_t + (1 - w_t) r_{f,t} - c\,|w_t - w_{t-1}^{\text{der}}|, \qquad c = 10\text{ bps}, \label{eq:net_ret} \\
+    \mathrm{TO}_{\text{ann}} &= \frac{252}{T}\sum_{t=1}^{T}|w_t - w_{t-1}^{\text{der}}|, \qquad
+    \mathrm{MDD} = \min_{1 \le t \le T}\left(\frac{W_t}{\max_{0 \le s \le t} W_s} - 1\right), \label{eq:metrics}
+  \end{align}
+  con riqueza acumulada $W_t = \prod_{\tau=1}^{t}(1 + R_{p,\tau}^{\text{neto}})$ ($W_0 = 1$), rentabilidad anualizada $\mathrm{CAGR}_{\text{neto}} = W_T^{252/T} - 1$, ratio de Calmar $\mathrm{Calmar}_{\text{neto}} = \mathrm{CAGR}_{\text{neto}} / |\mathrm{MDD}|$, Sharpe neto $\mathrm{SR}_{\text{neto}} = \sqrt{252}\,\overline{e_p} / s(e_p)$ sobre excesos $e_{p,t} = R_{p,t}^{\text{neto}} - r_{f,t}$, y $\ES_{97{,}5\pct}$ realizado sobre $-R_{p,t}^{\text{neto}}$.
+\end{enumerate}
+
+\subsection{Protocolo de validación, lectura FRTB y riesgo de modelo (SR~26-2)}
+
+La evaluación final se ejecutará \textbf{una sola vez}, día a día y sin mirar al futuro (esquema \textit{walk-forward}), sobre la ventana reservada \textbf{2019-01-01 a 2026-11-30}:
+\begin{itemize}[leftmargin=1.4em,itemsep=2pt]
+  \item \textbf{\textit{Backtesting} de $\VaR$ y $\ES_{97{,}5\pct}$:} sea $I_t = \ind_{\{L_t > \widehat{\VaR}_{\alpha,t}\}}$ el indicador que vale $1$ si la pérdida real supera al $\VaR$ estimado (y $0$ si no), $x = \sum_{t=1}^{T} I_t$ el número total de excepciones, $\hat{p} = x/T$ su frecuencia real y $p_0 = 1-\alpha$ la esperada ($2{,}5\pct$). Aplicamos tres pruebas estándar: \citet{kupiec1995techniques} ($LR_{uc}$) comprueba si el número de excepciones coincide con el $2{,}5\pct$; \citet{christoffersen1998evaluating} ($LR_{cc} = LR_{uc} + LR_{ind}$) añade el test $LR_{ind}$ para verificar que los fallos no se acumulen en racha; y \citet{acerbi2014backtesting} ($Z_2$) mide si el $\ES$ acierta el tamaño medio de las pérdidas cuando se supera el $\VaR$:
+  \begin{align}
+    LR_{uc} &= -2\ln\frac{(1-p_0)^{T-x}p_0^x}{(1-\hat{p})^{T-x}\hat{p}^x} \stackrel{H_0}{\sim} \chi^2(1), \qquad
+    LR_{cc} = LR_{uc} + LR_{ind} \stackrel{H_0}{\sim} \chi^2(2), \label{eq:kupiec_chris} \\
+    Z_2 &= 1 - \frac{1}{T(1-\alpha)}\sum_{t=1}^{T}\frac{L_t\,I_t}{\widehat{\ES}_{\alpha,t}}, \qquad \E_{H_0}[Z_2] = 0, \label{eq:acerbi}
+  \end{align}
+  donde $Z_2 < 0$ indica que el modelo subestima la severidad de las pérdidas extremas, evaluando su significación estadística mediante simulación bajo $H_0$ tal como proponen \citet{acerbi2014backtesting}.
+  \item \textbf{Pruebas de estrés y \textit{Reverse Stress Testing}:} analizaremos cómo se comportan las estrategias en dos crisis recientes ---la caída del COVID-19 (febrero--abril de 2020) y el mercado bajista de 2022--- junto con dos pruebas de estrés inverso (\textit{Reverse Stress Test}) para identificar dónde puede sufrir el modelo: (i) una caída brusca de apertura de $-10\pct$ justo tras un día tranquilo, y (ii) una caída en ``V'' con rebote muy rápido donde reducir el peso en bolsa puede retrasar la recuperación.
+  \item \textbf{Implicaciones de capital (Basilea~III / FRTB):} siguiendo \citet{bcbs2019frtb}, interpretaremos cuánto capital por riesgo de mercado permitiría ahorrar la reducción del $\ES_{97{,}5\pct}$ diario frente a quedarse fijo en \texttt{SPY}. Aclararemos además que la normativa bancaria trabaja con un horizonte de 10 días y que multiplicar simplemente el riesgo diario por $\sqrt{10}$ no es exacto cuando existen rachas de volatilidad y colas pesadas.
+  \item \textbf{Gobernanza y riesgo de modelo (SR~26-2):} siguiendo la guía vigente SR~26-2 \citep{fed2026sr262} (que sustituyó a SR~11-7 en abril de 2026), documentaremos la reproducibilidad del código, la validación ciega fuera de muestra y las limitaciones del modelo, comparándolo no solo con 100\,\% \texttt{SPY} sino también con una cartera fija (\textit{constant-mix}) con la misma inversión media $\bar{w}$ en bolsa, para comprobar que la mejora viene de ajustar el peso a tiempo y no solo de invertir menos.
+\end{itemize}
+
+\subsection{Fuentes de datos y entorno computacional}
+
+Los datos diarios corresponden a \texttt{SPY} (cierre ajustado por dividendos y \textit{splits}, calendario NYSE) e \texttt{IRX} (tipo anualizado de letras del Tesoro de EE.\,UU.\ a 3 meses; en los días en que abre la bolsa pero el mercado de deuda está cerrado se mantiene el último tipo disponible), junto con \texttt{VIX} como referencia empírica de volatilidad implícita y efecto apalancamiento, descargados de forma pública y reproducible mediante Yahoo Finance. El proyecto se desarrollará en \textbf{Python~3.12} combinando \textbf{librerías validadas} (\texttt{scipy}, \texttt{statsmodels}, \texttt{arch}) para la estimación \textit{rolling} de GJR-GARCH y GPD con \textbf{código propio transparente y reproducible} (\texttt{SEED = 42}) para las reglas semanales de asignación y el motor de \textit{backtesting}, alojado en GitHub.
+
+% ============================================================================
+% SECCIÓN 4: CONCLUSIONES PROYECTIVAS, HIPÓTESIS Y CRONOGRAMA
+% ============================================================================
+\section{Conclusiones Proyectivas: Hipótesis, Resultados Esperados y Cronograma}
+
+\subsection{Hipótesis científicas formales (contrastables de forma objetiva)}
+
+Sobre la muestra reservada 2019--2026 (con los objetivos $(\sigma_{\text{obj}}, \ES_{\text{obj}})$ fijados previamente en 2008--2018), el TFG pondrá a prueba dos hipótesis concretas que se cumplirán o no de forma objetiva:
+
+\begin{hipotesisbox}{Hipótesis 1 (Calibración del riesgo de cola bajo criterios FRTB)}
+En la evaluación paso a paso sobre 2019--2026 (ventanas móviles de $N_w = 1000$ sesiones reestimadas cada semana), el modelo GJR-GARCH(1,1)--EVT supera el contraste de Christoffersen al nivel del $97{,}5\pct$ ($p_{\mathrm{cc}} > 0{,}05$) y reduce el error de cola $|Z_2|$ de Acerbi--Székely en al menos un $50\pct$ frente a EWMA-Normal y en al menos un $30\pct$ frente a GJR-GARCH(1,1)-$t$ simétrico.
+\end{hipotesisbox}
+
+\begin{hipotesisbox}{Hipótesis 2 (Reducción del riesgo extremo neto frente a referencias pasivas y \textit{Volatility Targeting})}
+Con $\ES_{\text{obj}} = 2{,}80\pct$ fijado en 2008--2018, la regla semanal \textit{ES-Targeting} basada en GJR-GARCH(1,1)--EVT logra en 2019--2026 (tras descontar costes de $c = 10\text{ bps}$):
+\begin{itemize}[leftmargin=1.2em,itemsep=1pt,topsep=2pt]
+  \item reducir tanto el $\ES_{97{,}5\pct}$ diario realizado (sobre $-R_{p,t}^{\text{neto}}$) como $|\mathrm{MDD}|$ en al menos un $25\pct$ frente a quedarse fijo en \texttt{SPY};
+  \item mejorar ambos indicadores frente a una mezcla fija (\textit{constant-mix}) con la misma inversión media $\bar{w}$ en bolsa y frente a \textit{Volatility Targeting} basado en EWMA (cuantificando además su comportamiento frente a \textit{Volatility Targeting} con GJR-GARCH(1,1)-$t$);
+  \item superar el ratio de Calmar neto de \texttt{SPY} manteniendo un ratio de Sharpe neto por encima del $95\pct$ del índice.
+\end{itemize}
+\end{hipotesisbox}
+
+\subsection{Resultados esperados y limitaciones}
+
+Se espera que: (i) GJR-GARCH(1,1)-$t$ se estime de forma estable a lo largo del tiempo y limpie las rachas de volatilidad; (ii) añadir EVT--GPD corrija la subestimación de las caídas extremas causada por la asimetría de los residuos; y (iii) ajustar el peso semanalmente con \textit{ES-Targeting} amortigüe tanto crisis rápidas (marzo de 2020) como caídas largas (2022), controlando mejor el \textit{drawdown} que una mezcla fija (\textit{constant-mix}) sin disparar los costes de operación.
+
+Como limitaciones previsibles del modelo bajo el enfoque SR~26-2, anticipamos dos escenarios difíciles: una caída brusca en la apertura tras un día tranquilo (inevitable al trabajar con precios diarios al cierre) y una caída en ``V'' con rebote muy rápido (como en abril de 2020), donde haber reducido la inversión en bolsa puede hacernos perder parte del rebote inicial; ambos casos se medirán en el \textit{Reverse Stress Test}.
+
+\subsection{Cronograma y plan de fases (9 ECTS -- 250 horas efectivas)}
+
+La Tabla~\ref{tab:cronograma} reparte las 250 horas previstas (febrero--junio de 2027) en seis fases realistas para un TFG de Grado (9 ECTS).
+
+\begin{table}[H]
+\centering
+\caption{Planificación temporal realista y distribución de las 250 horas efectivas del TFG (9 ECTS, curso 2026--2027).}
+\label{tab:cronograma}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}c l X c r@{}}
+\toprule
+\textbf{Fase} & \textbf{Periodo} & \textbf{Actividades principales y entregables} & \textbf{Hito} & \textbf{Horas} \\
+\midrule
+1 & Feb 2027 (Sem.\ 1--3) & Revisión bibliográfica ampliada, cierre de la formulación matemática (EWMA, GJR-GARCH-$t$, EVT--GPD y reglas de peso) y confirmación del alcance con la dirección. & Borrador Cap.\ 1--2 & 40 \\
+2 & Feb--Mar 2027 (Sem.\ 4--6) & Programación del Bloque A en Python (\texttt{SEED = 42}): estimación móvil semanal de EWMA, GJR-GARCH(1,1)-$t$ y EVT--GPD con \texttt{scipy}/\texttt{arch} y pruebas unitarias. & Módulo A testado & 45 \\
+3 & Mar--Abr 2027 (Sem.\ 7--9) & Programación del Bloque B en Python: reglas semanales \textit{Volatility Targeting} y \textit{ES-Targeting}, costes de $10\text{ bps}$, cartera fija \textit{constant-mix} y comprobación en 2008--2018. & Módulo B testado & 40 \\
+4 & Abr 2027 (Sem.\ 10--12) & Evaluación final única sobre 2019--2026: \textit{backtesting} (Kupiec, Christoffersen, Acerbi--Székely), crisis históricas (2020, 2022) y \textit{Reverse Stress Testing}. & Contraste H1--H2 & 45 \\
+5 & May 2027 (Sem.\ 13--15) & Comparación final frente a \texttt{SPY} y \textit{constant-mix}, análisis de impacto en capital (FRTB), control de riesgo de modelo (SR~26-2) y gráficos definitivos. & Resultados finales & 30 \\
+6 & May--Jun 2027 (Sem.\ 16--18) & Redacción y maquetación de la memoria definitiva en \LaTeX{} (20--40 págs.), revisión final del código en GitHub, predepósito (15 días antes) y preparación de la defensa. & Depósito y defensa & 50 \\
+\midrule
+\multicolumn{4}{@{}r}{\textbf{Total carga lectiva estimada (rango normativo 9 ECTS: 225--270 h):}} & \textbf{250} \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ============================================================================
+% BIBLIOGRAFÍA
+% ============================================================================
+{\footnotesize
+\setlength{\bibsep}{1.5pt}
+\bibliographystyle{plainnat-es}
+\bibliography{references}
+}
+
+\end{document}

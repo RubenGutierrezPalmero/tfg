@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# LaTeX temporales
+*.aux
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.synctex.gz
+*.toc
+
+# Archivos personales / auxiliares locales (no subir al repo público)
+presentacion_reunion/
+chuleta_reunion_tutora.md
+guion_reunion_miercoles.md
+overleaf_anteproyecto_sp500.zip
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
