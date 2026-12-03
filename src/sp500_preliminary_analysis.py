@@ -20,7 +20,8 @@ import matplotlib.dates as mdates
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from scipy import optimize, special, stats
+from arch import arch_model
+from scipy import stats
 from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch
 
 # =============================================================================
@@ -85,90 +86,31 @@ def ewma_sigma(returns: np.ndarray, init_var: float, lam: float = EWMA_LAMBDA) -
     return np.sqrt(sigma2)
 
 
-def _gjr_filter(r_pct: np.ndarray, mu: float, omega: float, alpha: float, gamma: float, beta: float, init_var: float):
-    eps = r_pct - mu
-    sigma2 = np.empty(len(r_pct))
-    sigma2[0] = init_var
-    for t in range(1, len(r_pct)):
-        e = eps[t - 1]
-        sigma2[t] = omega + (alpha + (gamma if e < 0.0 else 0.0)) * (e * e) + beta * sigma2[t - 1]
-    return eps, sigma2
-
-
 def fit_gjr_garch(returns: np.ndarray, init_var_pct2: float, dist: str = "t", symmetric: bool = False) -> dict:
-    """Estima GARCH(1,1) o GJR-GARCH(1,1) (Normal o t-Student) con retornos en %."""
-    r_pct = returns * 100.0
+    """Estima GARCH(1,1) o GJR-GARCH(1,1) (Normal o t-Student) con la librería arch."""
+    modelo = arch_model(
+        returns * 100.0, mean="Constant", vol="GARCH",
+        p=1, o=0 if symmetric else 1, q=1, dist=dist, rescale=False,
+    )
+    res = modelo.fit(disp="off", backcast=init_var_pct2)
+    assert res.convergence_flag == 0, "No convergió la estimación MLE."
 
-    def unpack(p):
-        mu, omega, alpha = p[0], p[1], p[2]
-        gamma = 0.0 if symmetric else p[3]
-        beta = p[3] if symmetric else p[4]
-        nu = None if dist == "normal" else p[-1]
-        return mu, omega, alpha, gamma, beta, nu
-
-    def neg_loglik(p):
-        mu, omega, alpha, gamma, beta, nu = unpack(p)
-        pers = alpha + 0.5 * gamma + beta
-        if omega <= 1e-8 or alpha < 0 or beta < 0 or (alpha + gamma) < 0 or pers >= 0.9995:
-            return 1e12
-        if nu is not None and not (2.05 < nu <= 100.0):
-            return 1e12
-
-        eps, s2 = _gjr_filter(r_pct, mu, omega, alpha, gamma, beta, init_var_pct2)
-        if np.any(s2 <= 1e-12) or not np.all(np.isfinite(s2)):
-            return 1e12
-
-        if dist == "normal":
-            ll = -0.5 * (np.log(2.0 * np.pi) + np.log(s2) + (eps * eps) / s2)
-        else:
-            c = special.gammaln(0.5 * (nu + 1.0)) - special.gammaln(0.5 * nu) - 0.5 * np.log(np.pi * (nu - 2.0))
-            ll = c - 0.5 * np.log(s2) - 0.5 * (nu + 1.0) * np.log1p((eps * eps) / ((nu - 2.0) * s2))
-        val = -float(np.sum(ll))
-        return val if np.isfinite(val) else 1e12
-
-    # Puntos iniciales y cotas según especificación
-    base_starts = [[float(np.mean(r_pct)), 0.03 * init_var_pct2, 0.02, 0.14, 0.86],
-                   [0.04, 0.04 * init_var_pct2, 0.01, 0.18, 0.84]]
-    bounds = [(-1.0, 1.0), (1e-6, 2.0), (0.0, 0.5), (-0.1, 0.6), (0.0, 0.995)]
-    if symmetric:
-        base_starts = [[float(np.mean(r_pct)), 0.02 * init_var_pct2, 0.08, 0.88],
-                       [0.03, 0.05 * init_var_pct2, 0.12, 0.82]]
-        bounds = [(-1.0, 1.0), (1e-6, 2.0), (0.0, 0.5), (0.0, 0.995)]
-    if dist == "t":
-        base_starts = [s + [6.5] for s in base_starts]
-        bounds = bounds + [(2.1, 60.0)]
-
-    constraints = [{"type": "ineq", "fun": lambda p: 0.999 - (unpack(p)[2] + 0.5 * unpack(p)[3] + unpack(p)[4])}]
-    if not symmetric:
-        constraints.append({"type": "ineq", "fun": lambda p: p[2] + p[3]})
-
-    candidatos = []
-    for x0 in base_starts:
-        res = optimize.minimize(
-            neg_loglik, x0=np.array(x0), method="SLSQP",
-            bounds=bounds, constraints=constraints, options={"maxiter": 600, "ftol": 1e-10},
-        )
-        if res.success and np.isfinite(res.fun) and res.fun < 1e11:
-            candidatos.append(res)
-
-    assert candidatos, "No convergió la estimación MLE."
-    best = min(candidatos, key=lambda r: r.fun)
-    mu, omega, alpha, gamma, beta, nu = unpack(best.x)
-    eps, s2 = _gjr_filter(r_pct, mu, omega, alpha, gamma, beta, init_var_pct2)
-    z = eps / np.sqrt(s2)
+    p = res.params
+    mu, omega, alpha, beta = float(p["mu"]), float(p["omega"]), float(p["alpha[1]"]), float(p["beta[1]"])
+    gamma = 0.0 if symmetric else float(p["gamma[1]"])
+    nu = None if dist == "normal" else float(p["nu"])
+    z = np.asarray(res.std_resid, dtype=float)
 
     lb_z = float(acorr_ljungbox(z, lags=[10], return_df=True)["lb_pvalue"].iloc[0])
-    var_df = 2 if symmetric else 3
-    lb_z2 = float(acorr_ljungbox(z**2, lags=[10], model_df=var_df, return_df=True)["lb_pvalue"].iloc[0])
+    lb_z2 = float(acorr_ljungbox(z**2, lags=[10], model_df=2 if symmetric else 3, return_df=True)["lb_pvalue"].iloc[0])
 
     return {
-        "mu_pct": float(mu), "omega_pct2": float(omega), "alpha": float(alpha),
-        "gamma": float(gamma), "beta": float(beta), "nu": None if nu is None else float(nu),
-        "persistence": float(alpha + 0.5 * gamma + beta),
-        "aic": float(2 * len(best.x) + 2 * best.fun),
+        "mu_pct": mu, "omega_pct2": omega, "alpha": alpha, "gamma": gamma, "beta": beta, "nu": nu,
+        "persistence": alpha + 0.5 * gamma + beta,
+        "aic": float(res.aic),
         "lb_z_pval": lb_z, "lb_z2_pval": lb_z2,
         "z_skew": float(stats.skew(z)),
-        "mu": mu / 100.0, "sigma": np.sqrt(s2) / 100.0, "z": z,
+        "mu": mu / 100.0, "sigma": np.asarray(res.conditional_volatility, dtype=float) / 100.0, "z": z,
     }
 
 
